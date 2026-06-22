@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EducarIA — Portal educativo de solicitudes internas" />
+  <title>EducarIA · Portal de Solicitudes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       PANTALLA DE LOGIN
+  ════════════════════════════════════════════ -->
+  <main id="pantalla-login" role="main" aria-label="Inicio de sesión">
+    <div class="login-card">
+
+      <header class="login-header">
+        <img src="logo.png" alt="Logotipo EducarIA" class="login-logo" id="login-logo" />
+        <h1 class="login-titulo">EducarIA</h1>
+        <p class="login-subtitulo">Portal de Solicitudes Internas</p>
+      </header>
+
+      <section class="login-form-section" aria-labelledby="login-heading">
+        <h2 id="login-heading" class="sr-only">Formulario de acceso</h2>
+
+        <div class="campo-grupo">
+          <label for="login-correo" class="campo-label">Correo institucional</label>
+          <input
+            type="email"
+            id="login-correo"
+            name="correo"
+            class="campo-input"
+            placeholder="usuario@institución.edu"
+            autocomplete="email"
+            required
+            aria-required="true"
+          />
+        </div>
+
+        <div class="campo-grupo">
+          <label for="login-pin" class="campo-label">PIN de acceso</label>
+          <input
+            type="password"
+            id="login-pin"
+            name="pin"
+            class="campo-input"
+            placeholder="••••"
+            maxlength="10"
+            autocomplete="current-password"
+            required
+            aria-required="true"
+          />
+        </div>
+
+        <div id="login-mensaje-error" class="mensaje mensaje--error" role="alert" aria-live="assertive" hidden>
+          <!-- mensaje de error de login inyectado por app.js -->
+        </div>
+
+        <div id="login-mensaje-carga" class="mensaje mensaje--carga" role="status" aria-live="polite" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          Verificando credenciales…
+        </div>
+
+        <button type="button" id="btn-ingresar" class="btn btn--primario btn--bloque">
+          Ingresar
+        </button>
+
+        <p class="login-aviso">
+          Acceso demostrativo. No usar credenciales reales de producción.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════
+       ÁREA PRINCIPAL (oculta hasta autenticación)
+  ════════════════════════════════════════════ -->
+  <div id="area-principal" class="area-principal" hidden aria-hidden="true">
+
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+    <nav class="topbar" role="navigation" aria-label="Barra superior">
+      <div class="topbar-marca">
+        <img src="logo.png" alt="Logotipo EducarIA" class="topbar-logo" />
+        <span class="topbar-nombre">EducarIA</span>
+      </div>
+
+      <div class="topbar-usuario">
+        <span id="topbar-saludo" class="topbar-saludo" aria-live="polite">
+          <!-- "Bienvenido/a, Nombre" inyectado por app.js -->
+        </span>
+        <button type="button" id="btn-cerrar-sesion" class="btn btn--secundario btn--pequeño">
+          Cerrar sesión
+        </button>
+      </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="contenido-principal">
+
+      <!-- ─── SECCIÓN: NUEVA SOLICITUD ─── -->
+      <section class="tarjeta" id="seccion-nueva-solicitud" aria-labelledby="titulo-formulario">
+        <header class="tarjeta-cabecera">
+          <h2 id="titulo-formulario" class="tarjeta-titulo">Nueva Solicitud</h2>
+        </header>
+
+        <div class="tarjeta-cuerpo">
+          <div class="formulario-solicitud" id="formulario-solicitud" novalidate>
+
+            <div class="campo-grupo">
+              <label for="campo-tipo-solicitud" class="campo-label">
+                Tipo de solicitud <span class="campo-requerido" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="campo-tipo-solicitud"
+                name="tipoSolicitud"
+                class="campo-input"
+                required
+                aria-required="true"
+              >
+                <option value="" disabled selected>Seleccione un tipo…</option>
+                <option value="Académica">Académica</option>
+                <option value="Administrativa">Administrativa</option>
+                <option value="Técnica">Técnica</option>
+                <option value="Infraestructura">Infraestructura</option>
+                <option value="Otra">Otra</option>
+              </select>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="campo-titulo" class="campo-label">
+                Título <span class="campo-requerido" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="campo-titulo"
+                name="titulo"
+                class="campo-input"
+                placeholder="Resumen breve de la solicitud"
+                maxlength="120"
+                required
+                aria-required="true"
+              />
+            </div>
+
+            <div class="campo-grupo">
+              <label for="campo-descripcion" class="campo-label">
+                Descripción <span class="campo-requerido" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="campo-descripcion"
+                name="descripcion"
+                class="campo-input campo-textarea"
+                placeholder="Detalle completo de la solicitud…"
+                rows="5"
+                required
+                aria-required="true"
+              ></textarea>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="campo-prioridad" class="campo-label">
+                Prioridad <span class="campo-requerido" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="campo-prioridad"
+                name="prioridad"
+                class="campo-input"
+                required
+                aria-required="true"
+              >
+                <option value="" disabled selected>Seleccione una prioridad…</option>
+                <option value="Alta">Alta</option>
+                <option value="Media">Media</option>
+                <option value="Baja">Baja</option>
+              </select>
+            </div>
+
+            <!-- Mensajes del formulario -->
+            <div id="form-mensaje-error" class="mensaje mensaje--error" role="alert" aria-live="assertive" hidden></div>
+            <div id="form-mensaje-carga" class="mensaje mensaje--carga" role="status" aria-live="polite" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              Enviando solicitud…
+            </div>
+            <div id="form-mensaje-exito" class="mensaje mensaje--exito" role="status" aria-live="polite" hidden></div>
+
+            <div class="formulario-acciones">
+              <button type="button" id="btn-enviar-solicitud" class="btn btn--primario">
+                Enviar solicitud
+              </button>
+              <button type="button" id="btn-limpiar-formulario" class="btn btn--terciario">
+                Limpiar campos
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ─── SECCIÓN: MIS SOLICITUDES ─── -->
+      <section class="tarjeta" id="seccion-mis-solicitudes" aria-labelledby="titulo-tabla">
+        <header class="tarjeta-cabecera tarjeta-cabecera--con-acciones">
+          <h2 id="titulo-tabla" class="tarjeta-titulo">Mis Solicitudes</h2>
+          <div class="tabla-acciones">
+            <button type="button" id="btn-actualizar" class="btn btn--secundario btn--pequeño" aria-label="Actualizar listado de solicitudes">
+              ↻ Actualizar
+            </button>
+            <button type="button" id="btn-imprimir" class="btn btn--secundario btn--pequeño" aria-label="Imprimir o guardar como PDF">
+              ⎙ Imprimir / Guardar PDF
+            </button>
+          </div>
+        </header>
+
+        <div class="tarjeta-cuerpo">
+
+          <!-- Mensajes de la tabla -->
+          <div id="tabla-mensaje-carga" class="mensaje mensaje--carga" role="status" aria-live="polite" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            Cargando solicitudes…
+          </div>
+          <div id="tabla-mensaje-error" class="mensaje mensaje--error" role="alert" aria-live="assertive" hidden></div>
+          <div id="tabla-mensaje-vacia" class="mensaje mensaje--info" role="status" hidden>
+            No tienes solicitudes registradas aún. ¡Crea tu primera solicitud arriba!
+          </div>
+
+          <!-- Tabla de solicitudes -->
+          <div class="tabla-contenedor" id="tabla-contenedor" hidden>
+            <table class="tabla-solicitudes" id="tabla-solicitudes" aria-label="Listado de mis solicitudes">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Título</th>
+                  <th scope="col">Prioridad</th>
+                  <th scope="col">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-cuerpo">
+                <!-- filas inyectadas por app.js -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </section>
+
+    </div><!-- /contenido-principal -->
+
+  </div><!-- /area-principal -->
+
+
+  <!-- ═══════════════════════════════════════════
+       PIE DE PÁGINA
+  ════════════════════════════════════════════ -->
+  <footer class="pie" id="pie-pagina" role="contentinfo">
+    <p class="pie-texto">
+      EducarIA &copy; <span id="pie-anio"></span> · Portal de Solicitudes Internas
+    </p>
+  </footer>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
